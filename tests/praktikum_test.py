@@ -1,0 +1,18 @@
+from praktikum.praktikum import main
+
+
+class TestMain:
+
+    def test_main_prints_receipt(self, capsys):
+        main()
+
+        expected_receipt = (
+            "(==== black bun ====)\n"
+            "= sauce sour cream =\n"
+            "= filling cutlet =\n"
+            "= filling dinosaur =\n"
+            "(==== black bun ====)\n"
+            "\n"
+            "Price: 700\n"
+        )
+        assert capsys.readouterr().out == expected_receipt
